@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${formTitle}">Student Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>🎓 Student Management System</h1>
+        <a th:href="@{/students}" class="btn btn-secondary btn-sm">← Back to List</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2 th:text="${formTitle}" style="margin-bottom: 20px;">Add New Student</h2>
+
+            <form th:action="@{${formAction}}" th:object="${student}" method="post">
+
+                <!-- Hidden ID field for updates -->
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number</label>
+                        <input type="text" id="rollNumber" th:field="*{rollNumber}" placeholder="e.g. CS001">
+                        <span class="error-text" th:if="${#fields.hasErrors('rollNumber')}" th:errors="*{rollNumber}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" th:field="*{name}" placeholder="e.g. John Doe">
+                        <span class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" th:field="*{email}" placeholder="e.g. john@example.com">
+                        <span class="error-text" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone" th:field="*{phone}" placeholder="10-digit phone number">
+                        <span class="error-text" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" th:field="*{department}">
+                            <option value="">-- Select Department --</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Business Administration">Business Administration</option>
+                        </select>
+                        <span class="error-text" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth</label>
+                        <input type="date" id="dateOfBirth" th:field="*{dateOfBirth}">
+                        <span class="error-text" th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" th:field="*{gender}">
+                            <option value="">-- Select Gender --</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="error-text" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" th:field="*{address}" placeholder="City, State">
+                        <span class="error-text" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Save Student</button>
+                    <a th:href="@{/students}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        Student Management System &mdash; Built with Spring Boot, MySQL, HTML &amp; CSS
+    </footer>
+
+</body>
+</html>

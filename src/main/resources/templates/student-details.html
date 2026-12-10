@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>🎓 Student Management System</h1>
+        <a th:href="@{/students}" class="btn btn-secondary btn-sm">← Back to List</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2 style="margin-bottom: 20px;" th:text="${student.name}">Student Name</h2>
+
+            <div class="details-grid">
+                <div class="item">
+                    <label>Roll Number</label>
+                    <span th:text="${student.rollNumber}"></span>
+                </div>
+                <div class="item">
+                    <label>Full Name</label>
+                    <span th:text="${student.name}"></span>
+                </div>
+                <div class="item">
+                    <label>Email</label>
+                    <span th:text="${student.email}"></span>
+                </div>
+                <div class="item">
+                    <label>Phone</label>
+                    <span th:text="${student.phone}"></span>
+                </div>
+                <div class="item">
+                    <label>Department</label>
+                    <span th:text="${student.department}"></span>
+                </div>
+                <div class="item">
+                    <label>Date of Birth</label>
+                    <span th:text="${student.dateOfBirth}"></span>
+                </div>
+                <div class="item">
+                    <label>Gender</label>
+                    <span th:text="${student.gender}"></span>
+                </div>
+                <div class="item">
+                    <label>Address</label>
+                    <span th:text="${student.address}"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn btn-warning">Edit</a>
+                <a th:href="@{/students/delete/{id}(id=${student.id})}" class="btn btn-danger"
+                   onclick="return confirm('Are you sure you want to delete this student?');">Delete</a>
+                <a th:href="@{/students}" class="btn btn-secondary">Back</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Student Management System &mdash; Built with Spring Boot, MySQL, HTML &amp; CSS
+    </footer>
+
+</body>
+</html>
