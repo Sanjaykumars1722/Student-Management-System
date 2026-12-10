@@ -1,5 +1,8 @@
 # 🎓 Student Management System
 
+🔗 **Project Repository:** [https://github.com/Sanjaykumars1722/Student-Management-System](https://github.com/Sanjaykumars1722/Student-Management-System)  
+🌐 **Local App URL (after starting the server):** `http://localhost:8080`
+
 A full-stack Student Management System built with:
 - **Java (Spring Boot)** — backend logic, REST/MVC controllers
 - **MySQL** — database storage
